@@ -18,16 +18,6 @@ import pousada.repositorio.QuartoRepositorio;
 import pousada.repositorio.ReservaRepositorio;
 import pousada.servico.ReservaServico;
 
-/**
- * Menu interativo no console: o usuário escolhe a operação e digita os dados.
- *
- * Os padrões de projeto continuam sendo usados por baixo:
- *  - os repositórios compartilham o BancoDeDados (SINGLETON);
- *  - "Nova reserva" monta a Reserva com o Reserva.Builder (BUILDER), que
- *    também monta a tarifa com os adicionais (DECORATOR);
- *  - confirmar / check-in / check-out / cancelar passam pelo ReservaServico,
- *    que avisa Recepção, E-mail e Limpeza (OBSERVER).
- */
 public class MenuPousada {
 
     private final HospedeRepositorio hospedes = new HospedeRepositorio();
@@ -36,8 +26,7 @@ public class MenuPousada {
     private final ReservaServico servico = new ReservaServico(reservas);
     private final Entrada entrada = new Entrada(System.in, charsetDoConsole());
 
-    public MenuPousada() {
-        // OBSERVER: inscreve os setores que reagem às mudanças de status
+    public MenuPousada() { //Observer
         servico.inscrever(new Recepcao());
         servico.inscrever(new NotificadorEmail());
         servico.inscrever(new EquipeLimpeza());
@@ -71,9 +60,7 @@ public class MenuPousada {
         }
     }
 
-    // =====================================================================
-    //  QUARTOS
-    // =====================================================================
+   
     private void menuQuartos() {
         while (true) {
             titulo("QUARTOS");
@@ -129,7 +116,6 @@ public class MenuPousada {
         }
     }
 
-    /** Mostra os tipos de quarto e devolve o escolhido. Com 'atual', ENTER mantém. */
     private TipoQuarto escolherTipo(TipoQuarto atual) {
         TipoQuarto[] tipos = TipoQuarto.values();
         System.out.println("  Tipos:");
@@ -144,9 +130,6 @@ public class MenuPousada {
         return tipos[indice - 1];
     }
 
-    // =====================================================================
-    //  HÓSPEDES
-    // =====================================================================
     private void menuHospedes() {
         while (true) {
             titulo("HÓSPEDES");
@@ -205,9 +188,6 @@ public class MenuPousada {
         }
     }
 
-    // =====================================================================
-    //  RESERVAS
-    // =====================================================================
     private void menuReservas() {
         while (true) {
             titulo("RESERVAS");
@@ -235,7 +215,6 @@ public class MenuPousada {
         }
     }
 
-    /** BUILDER: cada resposta do usuário vira um passo do Reserva.Builder. */
     private void novaReserva() {
         if (hospedes.listarTodos().isEmpty() || quartos.listarTodos().isEmpty()) {
             throw new IllegalStateException(
@@ -259,7 +238,6 @@ public class MenuPousada {
                 .periodo(checkIn, checkOut)
                 .pessoas(pessoas);
 
-        // Adicionais: cada "sim" vira um DECORATOR na tarifa
         if (entrada.simNao("Café da manhã (R$ 35/pessoa/noite)?")) builder.comCafeDaManha();
         if (entrada.simNao("Estacionamento (R$ 20/noite)?")) builder.comEstacionamento();
         if (entrada.simNao("Pet (taxa única de R$ 80)?")) builder.comPet();
@@ -267,7 +245,6 @@ public class MenuPousada {
         String obs = entrada.linha("Observações (ENTER para nenhuma): ");
         if (!obs.isEmpty()) builder.observacoes(obs);
 
-        // build() valida as regras; o repositório verifica conflito de datas
         Reserva r = servico.criar(builder.build());
         System.out.println("  Reserva criada:");
         System.out.println("  " + r);
@@ -285,9 +262,7 @@ public class MenuPousada {
         return buscarReserva(entrada.id("ID da reserva")).getId();
     }
 
-    // =====================================================================
-    //  DADOS DE EXEMPLO
-    // =====================================================================
+  
     private void carregarExemplos() {
         if (!quartos.listarTodos().isEmpty() || !hospedes.listarTodos().isEmpty()) {
             throw new IllegalStateException("Já existem dados cadastrados; exemplos não carregados.");
@@ -295,17 +270,15 @@ public class MenuPousada {
         quartos.salvar(new Quarto(101, TipoQuarto.STANDARD, 180.0));
         quartos.salvar(new Quarto(201, TipoQuarto.LUXO, 310.0));
         quartos.salvar(new Quarto(301, TipoQuarto.CHALE, 420.0));
-        hospedes.salvar(new Hospede("Ana Souza", "111.111.111-11", "ana@email.com", "(11) 90000-0001"));
-        hospedes.salvar(new Hospede("Bruno Lima", "222.222.222-22", "bruno@email.com", "(11) 90000-0002"));
-        hospedes.salvar(new Hospede("Carla Dias", "333.333.333-33", "carla@email.com", "(11) 90000-0003"));
+        hospedes.salvar(new Hospede("Mateus Martins", "111.111.111-11", "mateusinho123@email.com", "(11) 90000-0001"));
+        hospedes.salvar(new Hospede("Renato", "222.222.222-22", "renatao@email.com", "(11) 90000-0002"));
+        hospedes.salvar(new Hospede("Rodrigo faro", "333.333.333-33", "faroRodrigo@email.com", "(11) 90000-0003"));
         System.out.println("  Carregados 3 quartos e 3 hóspedes:");
         quartos.listarTodos().forEach(q -> System.out.println("    " + q));
         hospedes.listarTodos().forEach(h -> System.out.println("    " + h));
     }
 
-    // =====================================================================
-    //  AUXILIARES
-    // =====================================================================
+
     private Quarto buscarQuarto(long id) {
         return quartos.buscarPorId(id)
                 .orElseThrow(() -> new IllegalArgumentException("Quarto não encontrado: " + id));
@@ -329,11 +302,6 @@ public class MenuPousada {
         }
     }
 
-    /**
-     * Executa uma operação e, se uma regra de negócio for violada
-     * (CPF duplicado, datas inválidas, transição de status proibida...),
-     * mostra a mensagem de erro e volta ao menu em vez de encerrar o programa.
-     */
     private void executar(Runnable operacao) {
         try {
             operacao.run();
@@ -349,7 +317,6 @@ public class MenuPousada {
         System.out.println("=".repeat(60));
     }
 
-    /** Usa a codificação do terminal para ler acentos corretamente. */
     private static Charset charsetDoConsole() {
         Console console = System.console();
         return console != null ? console.charset() : StandardCharsets.UTF_8;

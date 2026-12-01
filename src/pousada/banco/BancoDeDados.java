@@ -19,7 +19,7 @@ public final class BancoDeDados {
     private final AtomicLong seqReserva = new AtomicLong();
 
     private BancoDeDados() {
-        System.out.println("[Singleton] BancoDeDados criado (isso deve aparecer só uma vez).");
+        System.out.println("[Singleton] BancoDeDados criado.");
     }
 
     private static class Holder {

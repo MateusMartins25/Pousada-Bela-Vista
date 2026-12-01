@@ -1,8 +1,6 @@
 package pousada.modelo;
 
-/**
- * Entidade do domínio: quarto/acomodação da pousada.
- */
+
 public class Quarto {
 
     private Long id;

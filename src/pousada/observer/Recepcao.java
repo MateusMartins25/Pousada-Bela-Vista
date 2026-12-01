@@ -3,9 +3,6 @@ package pousada.observer;
 import pousada.modelo.Reserva;
 import pousada.modelo.StatusReserva;
 
-/**
- * OBSERVER concreto: a recepção registra todas as mudanças num log.
- */
 public class Recepcao implements ReservaObserver {
 
     @Override

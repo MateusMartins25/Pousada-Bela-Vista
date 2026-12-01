@@ -3,9 +3,6 @@ package pousada.observer;
 import pousada.modelo.Reserva;
 import pousada.modelo.StatusReserva;
 
-/**
- * OBSERVER concreto: a governança é avisada quando o quarto precisa de limpeza.
- */
 public class EquipeLimpeza implements ReservaObserver {
 
     @Override

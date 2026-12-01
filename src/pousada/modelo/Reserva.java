@@ -9,19 +9,6 @@ import pousada.tarifa.PetFriendly;
 import pousada.tarifa.Tarifa;
 import pousada.tarifa.TarifaDiaria;
 
-/**
- * Entidade do domínio: reserva de um quarto por um hóspede.
- *
- * PADRÃO CRIACIONAL: BUILDER
- * Uma reserva tem campos obrigatórios (hóspede, quarto, datas) e vários
- * opcionais (nº de pessoas, café da manhã, estacionamento, pet, observações).
- * Em vez de um construtor com 9 parâmetros ("telescoping constructor"),
- * o {@link Reserva.Builder} monta o objeto passo a passo, valida as regras
- * de negócio em build() e entrega uma Reserva sempre consistente.
- *
- * O Builder também monta a cadeia de DECORATORS da tarifa (padrão estrutural)
- * de acordo com os adicionais escolhidos.
- */
 public class Reserva {
 
     private Long id;
@@ -37,7 +24,7 @@ public class Reserva {
     private final Tarifa tarifa;
     private StatusReserva status;
 
-    // Construtor privado: a única forma de criar uma Reserva é pelo Builder.
+
     private Reserva(Builder b) {
         this.hospede = b.hospede;
         this.quarto = b.quarto;
@@ -90,9 +77,7 @@ public class Reserva {
                 observacoes == null ? "" : "\n        obs   : " + observacoes);
     }
 
-    // =====================================================================
-    //  BUILDER
-    // =====================================================================
+
     public static class Builder {
         private Hospede hospede;
         private Quarto quarto;
@@ -149,7 +134,7 @@ public class Reserva {
         }
 
         public Reserva build() {
-            // ---- validações de regra de negócio ----
+            // ---- regra de negócio ----
             if (hospede == null) throw new IllegalStateException("Reserva precisa de um hóspede.");
             if (quarto == null) throw new IllegalStateException("Reserva precisa de um quarto.");
             if (checkIn == null || checkOut == null)

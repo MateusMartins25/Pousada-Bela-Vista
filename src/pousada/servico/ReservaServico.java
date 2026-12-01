@@ -8,15 +8,7 @@ import pousada.modelo.StatusReserva;
 import pousada.observer.ReservaObserver;
 import pousada.repositorio.ReservaRepositorio;
 
-/**
- * Regras do ciclo de vida da reserva.
- *
- * PADRÃO COMPORTAMENTAL: OBSERVER — Sujeito (Subject).
- * Mantém a lista de observadores e os notifica a cada mudança de status.
- * O serviço não conhece os detalhes de e-mail, limpeza ou recepção: basta
- * inscrever um novo observador para adicionar um comportamento (aberto para
- * extensão, fechado para modificação).
- */
+
 public class ReservaServico {
 
     private final ReservaRepositorio repositorio;

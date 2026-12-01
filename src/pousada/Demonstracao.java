@@ -15,15 +15,7 @@ import pousada.repositorio.QuartoRepositorio;
 import pousada.repositorio.ReservaRepositorio;
 import pousada.servico.ReservaServico;
 
-/**
- * Roteiro automático (sem digitação) que demonstra todos os padrões.
- * Rode com: executar.ps1 -Demo   (ou: java -cp out pousada.Main demo)
- *
- *  Singleton  -> pousada.banco.BancoDeDados
- *  Builder    -> pousada.modelo.Reserva.Builder
- *  Decorator  -> pousada.tarifa.*            (estrutural)
- *  Observer   -> pousada.observer.* + ReservaServico (comportamental)
- */
+
 public class Demonstracao {
 
     public static void executar() {
@@ -37,7 +29,7 @@ public class Demonstracao {
         titulo("1) SINGLETON — BancoDeDados");
         BancoDeDados b1 = BancoDeDados.getInstance();
         BancoDeDados b2 = BancoDeDados.getInstance();
-        System.out.println("b1 == b2 ? " + (b1 == b2) + "  (mesma instância compartilhada pelos 3 repositórios)");
+        System.out.println("b1 == b2 ? " + (b1 == b2) + "  (3 repositorios utilizam a mesma instância)");
 
         // ------------------------------------------------------------------
         titulo("2) CRUD de Quartos");
@@ -104,7 +96,6 @@ public class Demonstracao {
                 .build());
         System.out.println("  " + r2);
 
-        // Reserva mínima: só os campos obrigatórios
         Reserva r3 = servico.criar(Reserva.builder()
                 .hospede(carla)
                 .quarto(q101)
@@ -143,7 +134,7 @@ public class Demonstracao {
         titulo("7) CRUD de Reservas — estado final");
         reservas.listarTodos().forEach(r -> System.out.println("  " + r));
 
-        System.out.println("\n> Removendo hóspede com reserva (deve falhar):");
+        System.out.println("\n> Removendo hóspede com reserva:");
         tentar(() -> hospedes.remover(ana.getId()));
 
         System.out.println("\n> Removendo reserva #" + r3.getId() + " e depois a hóspede Carla:");
@@ -161,7 +152,6 @@ public class Demonstracao {
         System.out.println("=".repeat(70));
     }
 
-    /** Executa uma ação esperando erro de validação e imprime a mensagem. */
     private static void tentar(Runnable acao) {
         try {
             acao.run();

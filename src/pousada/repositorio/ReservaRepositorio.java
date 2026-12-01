@@ -47,7 +47,6 @@ public class ReservaRepositorio implements Repositorio<Reserva> {
         return tabela.remove(id) != null;
     }
 
-    /** Verifica sobreposição de datas no mesmo quarto (ignorando canceladas). */
     private boolean haConflito(Reserva nova) {
         return tabela.values().stream()
                 .filter(r -> r.getStatus() != StatusReserva.CANCELADA)

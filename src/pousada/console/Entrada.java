@@ -8,19 +8,13 @@ import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
 import java.util.Scanner;
 
-/**
- * Leitura de dados digitados pelo usuário no console.
- *
- * Centraliza a validação de entrada (número inválido, data mal formatada,
- * campo vazio...) para que o menu não precise repetir esse código. Enquanto
- * o valor digitado for inválido, a pergunta é repetida.
- */
+
 public class Entrada {
 
     private static final DateTimeFormatter FORMATO_DATA =
             DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
 
-    /** Lançada quando a entrada acaba (ex.: Ctrl+Z / Ctrl+D) para encerrar o programa. */
+
     public static class FimDaEntrada extends RuntimeException {
         public FimDaEntrada() { super("Entrada encerrada."); }
     }
@@ -31,14 +25,12 @@ public class Entrada {
         this.scanner = new Scanner(in, charset);
     }
 
-    /** Lê uma linha qualquer (pode ser vazia). */
     public String linha(String rotulo) {
         System.out.print(rotulo);
         if (!scanner.hasNextLine()) throw new FimDaEntrada();
         return scanner.nextLine().trim();
     }
 
-    /** Lê um texto obrigatório. */
     public String texto(String rotulo) {
         while (true) {
             String s = linha(rotulo + ": ");
@@ -47,7 +39,6 @@ public class Entrada {
         }
     }
 
-    /** Lê um texto; ENTER vazio mantém o valor atual (usado na atualização). */
     public String textoOpcional(String rotulo, String atual) {
         String s = linha(rotulo + " [" + atual + "]: ");
         return s.isEmpty() ? atual : s;
@@ -59,8 +50,7 @@ public class Entrada {
             try {
                 int n = Integer.parseInt(s);
                 if (n >= min && n <= max) return n;
-            } catch (NumberFormatException e) {
-                // cai na mensagem abaixo
+            } catch (NumberFormatException e) {            
             }
             System.out.printf("  Digite um número inteiro entre %d e %d.%n", min, max);
         }
@@ -73,8 +63,7 @@ public class Entrada {
             try {
                 int n = Integer.parseInt(s);
                 if (n >= min && n <= max) return n;
-            } catch (NumberFormatException e) {
-                // cai na mensagem abaixo
+            } catch (NumberFormatException e) {                
             }
             System.out.printf("  Digite um número inteiro entre %d e %d.%n", min, max);
         }
@@ -84,7 +73,6 @@ public class Entrada {
         return inteiro(rotulo, 1, Integer.MAX_VALUE);
     }
 
-    /** Lê um valor em reais. Aceita vírgula ou ponto (ex.: 250,50). */
     public double valor(String rotulo) {
         while (true) {
             Double v = converterValor(linha(rotulo + ": "));
@@ -112,7 +100,7 @@ public class Entrada {
         }
     }
 
-    /** Lê uma data no formato dd/mm/aaaa. */
+
     public LocalDate data(String rotulo) {
         while (true) {
             String s = linha(rotulo + " (dd/mm/aaaa): ");
@@ -123,8 +111,7 @@ public class Entrada {
             }
         }
     }
-
-    /** Pergunta de sim/não. */
+    
     public boolean simNao(String rotulo) {
         while (true) {
             String s = linha(rotulo + " (s/n): ").toLowerCase();

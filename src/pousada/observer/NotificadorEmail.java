@@ -3,9 +3,8 @@ package pousada.observer;
 import pousada.modelo.Reserva;
 import pousada.modelo.StatusReserva;
 
-/**
- * OBSERVER concreto: envia (simula) e-mail ao hóspede.
- */
+
+
 public class NotificadorEmail implements ReservaObserver {
 
     @Override
@@ -16,7 +15,7 @@ public class NotificadorEmail implements ReservaObserver {
                     r.getId(), r.getValorTotal()); break;
             case CANCELADA:  msg = "Sua reserva #" + r.getId() + " foi cancelada."; break;
             case CHECK_OUT:  msg = "Obrigado pela estadia, volte sempre!"; break;
-            default: return; // não envia e-mail para os outros status
+            default: return; 
         }
         System.out.printf("   [E-mail -> %s] %s%n", r.getHospede().getEmail(), msg);
     }
