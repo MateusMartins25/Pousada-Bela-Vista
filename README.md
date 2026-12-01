@@ -1,7 +1,7 @@
 # Pousada Bela Vista — Sistema de Reservas com Padrões de Projeto
 
 **Aluno:** Mateus Martins
-**Matrícula:** [MATRÍCULA]
+**Matrícula:** 202210506139
 
 Avaliação Prática — Padrões de Projeto (apresentação em 01/12/2026).
 
